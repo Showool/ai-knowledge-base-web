@@ -1,0 +1,48 @@
+/* Keep page backgrounds clean and flat; structure comes from spacing and borders. */
+.brand-glow,
+.sidebar-glow,
+.hero-card::after {
+  display: none !important;
+}
+
+/* Match the reference layout: the sidebar trigger is the navbar's first item. */
+#app .topbar {
+  justify-content: flex-start;
+  padding-left: 0;
+}
+
+#app .topbar .sidebar-toggle {
+  position: static;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 78px;
+  color: #687386;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#app .topbar .sidebar-toggle:hover {
+  color: #5b7cfa;
+  border: 0;
+  background: #f2f4f8;
+  box-shadow: none;
+  transform: none;
+}
+
+#app .topbar .sidebar-toggle:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(91, 124, 250, 0.24);
+}
+
+#app .topbar .sidebar-toggle .el-icon {
+  font-size: 18px;
+}
+
+#app .topbar-title {
+  margin-left: 10px;
+}
+
+#app .topbar-actions {
+  margin-left: auto;
+}
