@@ -11,8 +11,7 @@ const routes: RouteRecordRaw[] = [
       { path: 'dashboard', component: () => import('@/views/dashboard/index.vue'), meta: { title: '工作台' } },
       { path: 'ai/chat', component: () => import('@/views/ai/chat/index.vue'), meta: { title: 'AI 对话' } },
       { path: 'ai/knowledge', component: () => import('@/views/ai/knowledge/index.vue'), meta: { title: '知识库' } },
-      { path: 'system/users', component: () => import('@/views/system/users/index.vue'), meta: { title: '用户管理' } },
-      { path: 'system/settings', component: () => import('@/views/system/settings/index.vue'), meta: { title: '系统设置' } }
+      { path: 'system/users', component: () => import('@/views/system/users/index.vue'), meta: { title: '用户管理' } }
     ]
   },
   { path: '/:pathMatch(.*)*', redirect: '/dashboard' }

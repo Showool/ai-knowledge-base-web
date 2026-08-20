@@ -9,7 +9,6 @@ import {
   Expand,
   Fold,
   Setting,
-  Tools,
   User
 } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
@@ -71,7 +70,6 @@ function handleCommand(command: string) {
           <el-sub-menu index="system">
             <template #title><el-icon><Setting /></el-icon><span>系统管理</span></template>
             <el-menu-item index="/system/users"><el-icon><User /></el-icon><span>用户管理</span></el-menu-item>
-            <el-menu-item index="/system/settings"><el-icon><Tools /></el-icon><span>系统设置</span></el-menu-item>
           </el-sub-menu>
         </el-menu>
       </el-scrollbar>

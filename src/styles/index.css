@@ -174,10 +174,6 @@ button, input, textarea { font: inherit; }
 .status-label::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #54c99b; box-shadow: 0 0 0 3px rgba(84,201,155,.1); }
 .status-label.disabled::before { background: #b8bec9; box-shadow: none; }
 
-/* Settings */
-.settings-grid { display: grid; grid-template-columns: minmax(0,1fr) 420px; gap: 20px; }
-.settings-grid .el-card__body { padding: 24px !important; }
-
 @media (prefers-reduced-motion: reduce) {
   .sidebar, .main-shell, .sidebar-toggle, .stat-card, .knowledge-item { transition: none; }
 }
