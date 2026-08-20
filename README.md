@@ -49,14 +49,14 @@ POST /api/auth/logout
 
 ```json
 {
-  "code": 0,
+  "code": 200,
   "message": "OK",
   "data": {},
   "timestamp": "2026-08-18T00:00:00Z"
 }
 ```
 
-前端 HTTP 层统一校验成功码 `0` 并返回 `data`；错误提示使用后端的 `message`。
+前端 HTTP 层仅在 `code === 200` 时判定接口调用成功并返回 `data`；其他 `code` 均按失败处理，错误提示优先使用后端的 `message`。
 
 ## 当前接口迁移范围
 
