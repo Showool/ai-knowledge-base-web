@@ -8,12 +8,12 @@ import {
 import { accessToken } from '@/utils/authSession'
 import type {
   ChatHistoryMessage,
-  ChatMessagePage,
   ChatMessageStatus,
   ChatSession,
   ChatSseEvent,
   ChatSseEventType,
-  CreateChatSessionResponse
+  CreateChatSessionResponse,
+  PageResult
 } from '@/types'
 
 interface StreamOptions {
@@ -133,15 +133,13 @@ export async function getChatSessionMessagesApi(
   sessionId: string,
   page: number,
   size = 10
-): Promise<ChatMessagePage> {
-  const result = await http.get<unknown, ChatMessagePage>(
+): Promise<PageResult<ChatHistoryMessage>> {
+  const result = await http.get<unknown, PageResult<ChatHistoryMessage>>(
     '/chat/sessions/' + encodeURIComponent(sessionId) + '/messages',
     { params: { page, size } }
   )
 
   return {
-    page: Number(result.page),
-    size: Number(result.size),
     total: Number(result.total),
     items: result.items.map(normalizeHistoryMessage)
   }

@@ -11,8 +11,8 @@ const stats = ref({ users: 0, knowledge: 0, documents: 0, chats: 12 })
 onMounted(async () => {
   const [users, knowledge] = await Promise.all([getUserPageApi(), getKnowledgeListApi()])
   stats.value.users = users.total
-  stats.value.knowledge = knowledge.length
-  stats.value.documents = knowledge.reduce((sum, item) => sum + (item.documentCount || 0), 0)
+  stats.value.knowledge = knowledge.total
+  stats.value.documents = knowledge.items.reduce((sum, item) => sum + (item.documentCount || 0), 0)
 })
 
 const cards = [

@@ -1,11 +1,19 @@
 import { http } from '@/api/http'
-import type { KnowledgeBase, KnowledgeDocument } from '@/types'
+import type { KnowledgeBase, KnowledgeDocument, PageResult } from '@/types'
 
-export async function getKnowledgeListApi(): Promise<KnowledgeBase[]> {
-  const data: any = await http.get('/ai/knowledge/page', {
+interface KnowledgeDocumentPageItem {
+  id: number
+  knowledgeId: number
+  name: string
+  contentLength?: number
+  status: number
+  createTime?: string
+}
+
+export async function getKnowledgeListApi(): Promise<PageResult<KnowledgeBase>> {
+  return await http.get<unknown, PageResult<KnowledgeBase>>('/ai/knowledge/page', {
     params: { pageNo: 1, pageSize: 100 }
   })
-  return data.list ?? []
 }
 
 export async function createKnowledgeApi(data: Pick<KnowledgeBase, 'name' | 'description'>) {
@@ -20,18 +28,21 @@ export async function deleteKnowledgeApi(id: number) {
   return http.delete('/ai/knowledge/delete', { params: { id } })
 }
 
-export async function getDocumentListApi(knowledgeId: number): Promise<KnowledgeDocument[]> {
-  const data: any = await http.get('/ai/knowledge/document/page', {
+export async function getDocumentListApi(knowledgeId: number): Promise<PageResult<KnowledgeDocument>> {
+  const result = await http.get<unknown, PageResult<KnowledgeDocumentPageItem>>('/ai/knowledge/document/page', {
     params: { pageNo: 1, pageSize: 100, knowledgeId }
   })
-  return (data.list ?? []).map((item: any) => ({
-    id: item.id,
-    knowledgeId: item.knowledgeId,
-    name: item.name,
-    size: item.contentLength ?? 0,
-    status: item.status === 20 || item.status === 1 ? 'COMPLETED' : item.status === 30 ? 'FAILED' : 'PARSING',
-    createTime: item.createTime ?? ''
-  }))
+  return {
+    total: result.total,
+    items: result.items.map((item) => ({
+      id: item.id,
+      knowledgeId: item.knowledgeId,
+      name: item.name,
+      size: item.contentLength ?? 0,
+      status: item.status === 20 || item.status === 1 ? 'COMPLETED' : item.status === 30 ? 'FAILED' : 'PARSING',
+      createTime: item.createTime ?? ''
+    }))
+  }
 }
 
 export async function uploadDocumentApi(knowledgeId: number, file: File) {

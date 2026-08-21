@@ -6,7 +6,7 @@ export interface ApiResponse<T> {
 }
 
 export interface PageResult<T> {
-  list: T[]
+  items: T[]
   total: number
 }
 
@@ -46,13 +46,6 @@ export interface User {
   status: 'ENABLED' | 'DISABLED'
   createTime: string
   updateTime: string
-}
-
-export interface UserPageResult {
-  page: number
-  size: number
-  total: number
-  items: User[]
 }
 
 export interface KnowledgeBase {
@@ -104,13 +97,6 @@ export interface ChatHistoryMessage {
   metadata: Record<string, unknown> | null
   createTime: string
   updateTime: string
-}
-
-export interface ChatMessagePage {
-  page: number
-  size: number
-  total: number
-  items: ChatHistoryMessage[]
 }
 
 export type ChatSseEventType =

@@ -1,5 +1,5 @@
 import { http } from '@/api/http'
-import type { User, UserPageResult } from '@/types'
+import type { PageResult, User } from '@/types'
 
 export interface UserPageParams {
   username?: string
@@ -7,12 +7,12 @@ export interface UserPageParams {
   size?: number
 }
 
-export async function getUserPageApi(params: UserPageParams = {}): Promise<UserPageResult> {
+export async function getUserPageApi(params: UserPageParams = {}): Promise<PageResult<User>> {
   return await http.post('/admin/users/list', {
     username: params.username?.trim() || null,
     page: params.page ?? 1,
     size: params.size ?? 20
-  }) as UserPageResult
+  }) as PageResult<User>
 }
 
 export async function getUserApi(id: string): Promise<Omit<User, 'id'>> {

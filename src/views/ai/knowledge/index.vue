@@ -24,7 +24,7 @@ const selectedKnowledge = computed(() => knowledgeList.value.find((item) => item
 async function loadKnowledge() {
   loading.value = true
   try {
-    knowledgeList.value = await getKnowledgeListApi()
+    knowledgeList.value = (await getKnowledgeListApi()).items
     if (!selectedId.value && knowledgeList.value.length) selectedId.value = knowledgeList.value[0].id
     if (selectedId.value) await loadDocuments()
   } finally {
@@ -34,7 +34,7 @@ async function loadKnowledge() {
 
 async function loadDocuments() {
   if (!selectedId.value) return
-  documents.value = await getDocumentListApi(selectedId.value)
+  documents.value = (await getDocumentListApi(selectedId.value)).items
 }
 
 async function selectKnowledge(id: number) {
